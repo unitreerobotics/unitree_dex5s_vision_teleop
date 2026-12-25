@@ -1,0 +1,12 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+const html=fs.readFileSync('showcase/static/index.html','utf8');
+const code = fs.readFileSync('showcase/static/js/preferences.js', 'utf8') + '\n' + html.match(/function updateHardware\(state\)\{[\s\S]*?\n\}/)[0];
+const nodes=new Map();const $=id=>{if(!nodes.has(id))nodes.set(id,{disabled:false,textContent:'',classList:{toggle(){}}});return nodes.get(id)};
+const box={$ ,hardwareBusy:false,hardwareState:null,cameraInput:{enabled:true,status:'ready'}};vm.createContext(box);vm.runInContext(code,box);
+box.state={enabled:true,status:'connected',tracking_ready:false,start_ready:true,message:'无手画面'};
+vm.runInContext('updateHardware(state)',box);assert.equal($('hardware-start').disabled,false);
+box.state.start_ready=false;vm.runInContext('updateHardware(state)',box);assert.equal($('hardware-start').disabled,true);
+box.state.start_ready=true;box.cameraInput.status='switching';vm.runInContext('updateHardware(state)',box);assert.equal($('hardware-start').disabled,true);
+box.cameraInput.status='ready';box.state.status='controlling';box.state.control_mode='hold';box.state.hand_loss_remaining_s=29;vm.runInContext('updateHardware(state)',box);
+assert.match($('hardware-detail').textContent,/29/);assert.equal($('hardware-stop').disabled,false);assert.equal($('hardware-start').disabled,true);
+console.log('Hardware UI enables no-hand hold start with fresh input; blocks stale/switching input; allows stop while holding');

@@ -1,0 +1,42 @@
+{
+  "retarget_python": "auto",
+  "vision_python": "auto",
+  "server": {
+    "host": "127.0.0.1",
+    "port": 8090,
+    "gl": "glfw",
+    "display": "",
+    "width": 720,
+    "height": 720
+  },
+  "input": {
+    "backend": "hamer",
+    "camera": "0",
+    "width": 640,
+    "height": 480,
+    "ema_alpha": 0.5,
+    "device": "auto",
+    "mirror": false,
+    "video": "videos/demo_hand.mp4",
+    "hamer_dir": "third_party/hamer",
+    "hamer_trt": "",
+    "confidence": 0.3
+  },
+  "retarget": {
+    "hand": "right",
+    "config": "config/retarget.yaml"
+  },
+  "hardware": {
+    "allow": true,
+    "dds_interface": "",
+    "dds_domain": 0,
+    "command_hz": 50,
+    "gain_scale": 30.0,
+    "startup_ramp": 2.0,
+    "large_motor_kp": 2.0,
+    "large_motor_kd": 0.16,
+    "small_motor_kp": 2.0,
+    "small_motor_kd": 0.16
+  },
+  "startup_timeout": 180
+}

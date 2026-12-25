@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dex5-S Vision Teleop · LIVE SHOWCASE</title>
+<script type="importmap">{"imports":{"three":"/js/three.module.min.js"}}</script>
+<script src="/js/preferences.js"></script>
+<script type="text/javascript">document.documentElement.dataset.theme=theme;</script>
+<style>
+:root{color-scheme:dark;--bg:#0d1218;--panel:#151c25;--border:#29333e;--muted:#8c9cab;--ink:#ecf1f5;--mint:#79e3bf}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px system-ui,-apple-system,"Segoe UI",sans-serif}button,input{font:inherit}button{cursor:pointer;background:#202c36;border:1px solid #3a4a57;color:var(--ink);border-radius:8px;padding:9px 15px}button:hover{border-color:var(--mint)}button:focus-visible{outline:2px solid var(--mint);outline-offset:3px}header{padding:28px 36px 23px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:24px}.identity{display:flex;align-items:center;gap:25px;min-width:0}.unitree-logo{width:150px;height:auto;flex-shrink:0}.title-block{border-left:1px solid var(--border);padding-left:25px}.brand{letter-spacing:3px;font-size:12px;color:var(--mint);margin-bottom:9px}h1{margin:0;font-size:27px;font-weight:550;letter-spacing:-.7px}.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.status{display:flex;gap:9px;align-items:center;border:1px solid var(--border);padding:9px 13px;border-radius:30px;color:var(--muted);white-space:nowrap}.dot{width:7px;height:7px;border-radius:50%;background:#dbac68}.status.live{color:var(--mint)}.status.live .dot{background:var(--mint);box-shadow:0 0 12px #79e3bf55}main{padding:25px 36px 20px}.pipeline{display:flex;justify-content:space-between;align-items:center;margin-bottom:19px;font-size:11px;letter-spacing:1.5px;color:var(--muted)}.pipeline span:first-child{color:var(--mint)}.views{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);grid-template-rows:repeat(2,minmax(0,1fr));grid-template-areas:"camera robot" "human robot";gap:17px;height:clamp(560px,65vh,900px)}
+.card-camera{grid-area:camera}.card-human{grid-area:human}.card-robot{grid-area:robot}.card{display:flex;flex-direction:column;min-height:0;border:1px solid var(--border);background:var(--panel);border-radius:13px;overflow:hidden;min-width:0}.card-head{display:flex;justify-content:space-between;padding:14px 18px 12px;gap:10px;flex-shrink:0}.number{font:11px monospace;color:var(--mint);margin-bottom:9px}.card h2{font-size:17px;font-weight:550;margin:0}.tag{align-self:flex-start;font-size:10px;letter-spacing:1px;color:var(--muted);border:1px solid var(--border);border-radius:5px;padding:5px 7px}.viewport{position:relative;flex:1;min-height:0;background:radial-gradient(ellipse at center,#192630,#10171f);overflow:hidden}.viewport canvas{width:100%;height:100%;display:block}#skeleton{touch-action:none;cursor:grab}#skeleton:active{cursor:grabbing}.empty{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:13px;padding:20px;color:var(--muted);text-align:center;pointer-events:none}.empty .icon{width:44px;height:44px;display:grid;place-items:center;border:1px solid #405260;border-radius:12px;font-size:22px}.hint{font-size:11px;color:var(--muted);position:absolute;bottom:14px;left:17px;pointer-events:none}.card-foot{padding:11px 18px;min-height:38px;flex-shrink:0;color:var(--muted);display:flex;justify-content:space-between;font-size:12px;gap:8px}.metrics{margin-top:20px;display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:11px;overflow:hidden}.metric{padding:17px 20px;background:#121a22}.metric-label{font-size:11px;color:var(--muted);margin-bottom:8px}.value{font-size:21px;font-variant-numeric:tabular-nums}.unit{font-size:11px;color:var(--muted);margin-left:6px}.tools{display:flex;align-items:center;gap:18px;margin:19px 0;color:var(--muted);font-size:12px;flex-wrap:wrap}.tools label{display:flex;align-items:center;gap:7px}input{accent-color:var(--mint)}.legend{display:flex;gap:15px;margin-left:auto}.legend span{display:flex;gap:6px;align-items:center}.legend i{width:6px;height:6px;border-radius:50%}footer{display:flex;justify-content:space-between;gap:20px;padding:0 36px 24px;color:#718391;font-size:11px}#message{max-width:80ch;overflow-wrap:anywhere}[hidden]{display:none!important} @media(max-width:1000px){.views{grid-template-columns:1fr;grid-template-rows:auto;grid-template-areas:"camera" "human" "robot";height:auto}.viewport{flex:none;height:380px}.pipeline{display:none}.metrics{grid-template-columns:1fr 1fr}header{align-items:flex-start;flex-direction:column}main,header{padding-left:20px;padding-right:20px}footer{padding-left:20px;padding-right:20px}.legend{margin-left:0}} @media(min-width:1600px){h1{font-size:34px}main{padding-top:32px}.views{height:clamp(650px,65vh,1000px)}}
+@media(max-width:600px){.identity{flex-direction:column;align-items:flex-start;gap:18px}.unitree-logo{width:130px}.title-block{border-left:0;padding-left:0}}
+.hardware{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:15px 19px;margin-bottom:20px;border:1px solid var(--border);border-radius:11px;background:var(--panel);flex-wrap:wrap}.hardware-title{font-size:14px;font-weight:600;margin-bottom:6px}.hardware-detail{font-size:12px;color:var(--muted)}.hardware-actions{display:flex;gap:9px;flex-wrap:wrap}.hardware-actions .stop{background:#58272c;border-color:#a24b55}.hardware-actions button:disabled{opacity:.4;cursor:not-allowed}.hardware.controlling{border-color:var(--mint)}.hardware.controlling .hardware-title{color:var(--mint)}.hardware-note{font-size:11px;color:var(--muted);margin-top:7px}#hardware-error{color:#f1a1a9;font-size:12px}
+</style>
+<style>
+.brightness-controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;flex-basis:100%;border-top:1px solid var(--border);padding-top:12px}.brightness-controls input[type=range]{flex:1;min-width:130px;max-width:320px;cursor:pointer}.brightness-controls input:disabled{opacity:.4;cursor:not-allowed}.brightness-controls output{font-variant-numeric:tabular-nums;min-width:3ch;text-align:right}.brightness-controls .brightness-info{color:var(--muted);font-size:12px}.brightness-controls p{margin:0;font-size:12px}.exposure-controls input[type=number]{width:95px;padding:8px;background:#202c36;color:var(--ink);border:1px solid #3a4a57;border-radius:6px}.exposure-auto{display:flex;align-items:center;gap:6px}
+</style>
+<style>
+.camera-settings{border:1px solid var(--border);border-radius:11px;background:var(--panel);padding:14px 19px;margin-bottom:20px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}.camera-settings label{font-weight:600;white-space:nowrap}.camera-settings select{font:inherit;color:var(--ink);background:#202c36;border:1px solid #3a4a57;border-radius:8px;padding:10px 12px;flex:1;min-width:160px;max-width:620px}.camera-settings select:focus-visible{outline:2px solid var(--mint)}.camera-settings button:disabled,.camera-settings select:disabled{opacity:.45;cursor:not-allowed}.camera-settings p{flex-basis:100%;margin:0;color:var(--muted);font-size:12px;line-height:1.5}.camera-settings p.error{color:#f1a1a9}@media(max-width:600px){.camera-settings select{flex-basis:100%;max-width:none}}
+</style>
+<style>
+.ema-controls{display:flex;align-items:center;gap:7px;flex-wrap:wrap;width:100%}.ema-controls input[type=range]{width:150px;max-width:25vw}.ema-controls output{min-width:2ch}.ema-controls span{color:var(--muted);font-size:10px}.ema-controls button{padding:4px 8px;font-size:11px}
+.tuning-row{display:flex;gap:8px 20px;flex-wrap:wrap;width:100%}.tuning-row .ema-controls{flex:1;width:auto;min-width:420px}.tuning-row .ema-controls span{flex-basis:100%}@media(max-width:600px){.tuning-row .ema-controls{min-width:0;flex-basis:100%}}
+/* Desktop exhibition: allocate the remaining screen height to all three views. */
+@media (min-width:1100px) and (min-height:600px) and (min-aspect-ratio:3/2){
+ html,body{height:100%;min-height:0}body{height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden;font-size:13px}
+ header{padding:10px 20px;gap:16px}.identity{gap:16px}.unitree-logo{width:112px}.title-block{padding-left:16px}.brand{font-size:10px;margin-bottom:4px;letter-spacing:2px}h1{font-size:23px}.actions{gap:7px}button{padding:6px 10px;font-size:12px}.status{padding:6px 10px;font-size:12px}
+ main{min-height:0;min-width:0;padding:10px 20px;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;gap:9px}
+ .control-deck{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.8fr);gap:10px;min-width:0}.pipeline{display:none}
+ .hardware{margin:0;padding:10px 12px;min-width:0;flex-direction:column;align-items:stretch;justify-content:center;gap:7px}.hardware-title{font-size:13px;margin-bottom:3px}.hardware-detail{font-size:11px;line-height:1.3}.hardware-note{font-size:10px;line-height:1.3;margin-top:4px}.hardware-actions{gap:5px}.hardware-actions button{flex:1;white-space:nowrap;padding:6px;font-size:11px}#hardware-error{font-size:11px;line-height:1.3}
+ .camera-settings{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);align-items:start;gap:7px 10px;padding:9px 12px;margin:0;min-width:0}
+ .camera-picker{grid-column:1/-1;display:flex;align-items:center;gap:6px;min-width:0}.camera-picker label{font-size:12px}.camera-settings select{min-width:70px;max-width:none;width:0;padding:6px 9px;font-size:12px}.camera-picker button{white-space:nowrap}#camera-message{grid-column:1/-1;font-size:10px;line-height:1.3}
+ .brightness-controls{width:100%;min-width:0;gap:5px;padding-top:7px;align-content:start}.camera-settings label{font-size:11px}.brightness-controls input[type=range]{min-width:70px;max-width:none}.brightness-controls output{font-size:12px}.brightness-controls .brightness-info{font-size:10px}.brightness-controls button{padding:5px 7px;white-space:nowrap;font-size:11px}.camera-settings .brightness-controls p{font-size:10px;line-height:1.3}.exposure-controls input[type=number]{width:63px;padding:5px 4px;font-size:12px}.exposure-auto{gap:4px}
+ .views{height:auto;min-height:0;gap:10px}.viewport{flex:1;min-height:0;height:auto}.card{border-radius:10px}.card-head{padding:7px 12px 6px;align-items:center}.number{font-size:10px;margin-bottom:3px}.card h2{font-size:14px}.tag{font-size:9px;padding:3px 5px}.card-foot{padding:5px 12px;min-height:24px;font-size:10px}.hint{font-size:10px;bottom:8px;left:12px}.empty{gap:8px;padding:10px;font-size:12px}
+ .metrics{margin:0;border-radius:8px}.metric{padding:7px 12px;display:flex;align-items:baseline;gap:8px}.metric-label{margin:0;font-size:10px}.value{font-size:19px}.unit{margin:0;font-size:10px}
+ .tools{margin:0;gap:12px;font-size:11px}.tools button{padding:4px 9px;font-size:11px}.legend{gap:10px}footer{padding:0 20px 9px;gap:12px;font-size:10px;line-height:1.3}#message{max-width:none}
+}
+/* 720p/768p screens use one row of views so each hand stays readable. */
+@media (min-width:1100px) and (min-height:600px) and (max-height:800px) and (min-aspect-ratio:3/2){
+ body{font-size:12px}header{padding:8px 16px}.unitree-logo{width:96px}h1{font-size:20px}.brand{font-size:9px}.title-block{padding-left:12px}.identity{gap:12px}
+ main{padding:8px 16px;gap:7px}.control-deck{gap:8px}.camera-settings{padding:7px 10px;gap:5px 8px}.hardware{padding:8px 10px}.brightness-controls{padding-top:5px}.camera-settings .brightness-controls p{font-size:9px}.views{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:minmax(0,1fr);grid-template-areas:"camera human robot";gap:8px}.metric{padding:5px 10px}.value{font-size:17px}.tools{gap:10px}footer{padding:0 16px 7px}
+}
+/* Keep the original flowing layout available on narrow or very short windows. */
+@media (max-width:1099px), (max-height:599px), (max-aspect-ratio:149/100){.camera-picker{display:flex;align-items:center;gap:10px;flex-wrap:wrap;flex-basis:100%;min-width:0}.camera-picker select{width:180px;min-width:120px}}
+.calib-drawer{position:fixed;right:24px;bottom:24px;width:min(400px,calc(100vw - 32px));background:#151e28f2;backdrop-filter:blur(10px);border:1px solid #354759;border-radius:14px;padding:16px 18px;box-shadow:0 18px 48px #00000080;z-index:60;display:flex;flex-direction:column;gap:11px}
+.calib-drawer[hidden]{display:none}
+.calib-head{display:flex;align-items:center;justify-content:space-between;gap:10px}.calib-title{font-size:15px;font-weight:600;color:var(--ink)}.calib-badge{font-size:11px;color:var(--mint);background:#1b2c2a;border:1px solid #2d594c;border-radius:999px;padding:2px 9px}
+.calib-close{padding:3px 9px;font-size:14px;border-radius:6px;background:transparent;border:1px solid var(--border);color:var(--muted)}
+.calib-prompt{font-size:13px;color:var(--ink);line-height:1.45}.calib-meta{font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:8px;font-variant-numeric:tabular-nums}
+.calib-bar{height:7px;background:#202c36;border-radius:999px;overflow:hidden}.calib-bar>i{display:block;height:100%;width:0%;background:var(--mint);transition:width .1s linear}
+.calib-summary{font:11px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;background:#0e151d;border:1px solid var(--border);border-radius:8px;padding:9px 11px;color:#cfe7df;white-space:pre-wrap;max-height:150px;overflow:auto}
+.calib-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}.calib-actions button.primary{background:#1f4b3e;border-color:var(--mint);color:#eafcf5}
+.calib-error{font-size:12px;color:#ff9b9b;min-height:0}
+.views.no-human{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr)!important;grid-template-areas:"camera robot"!important}
+</style>
+<style>
+:root[data-theme="light"]{
+ color-scheme:light;--bg:#edf2f6;--panel:#fff;--border:#cdd9e1;
+ --ink:#172d3b;--muted:#4e6474;--mint:#007459;
+}
+[data-theme="light"] .unitree-logo{filter:brightness(0) saturate(100%) opacity(.84)}
+[data-theme="light"] :is(button,select,input[type=number],.calib-bar){background:#f3f7fa;border-color:#b3c4d0}
+[data-theme="light"] button:hover{border-color:var(--mint)}
+[data-theme="light"] .hardware-actions .stop{background:#b62536;color:white;border-color:#a51d2e}
+[data-theme="light"] :is(#hardware-error,.calib-error,.camera-settings p.error){color:#ad2034}
+[data-theme="light"] .metric,[data-theme="light"] .calib-drawer{background:var(--panel);border-color:var(--border)}
+[data-theme="light"] .calib-drawer{box-shadow:0 15px 45px #1a35462b}
+[data-theme="light"] .calib-badge{background:#def6ed;border-color:#a0d7c7}
+[data-theme="light"] .calib-summary{background:var(--bg);color:var(--ink)}
+[data-theme="light"] .calib-actions button.primary{background:var(--mint);border-color:var(--mint)}
+[data-theme="light"] footer{color:var(--muted)}
+[data-theme="light"] .viewport{background:radial-gradient(ellipse at center,#fff,#dce7ef)}
+[data-theme="light"] .empty .icon{border-color:#afc2cf}
+header,.legend{flex-wrap:wrap}
+.actions .preferences{display:flex;gap:6px}
+#record{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font-variant-numeric:tabular-nums}
+#record::before{content:"";width:9px;height:9px;border-radius:50%;background:#ef5350}
+#record[aria-pressed="true"]{color:white;background:#b42337;border-color:#db4859}
+#record[aria-pressed="true"]::before{background:white;border-radius:1px}
+#record:disabled{opacity:.7;cursor:wait}
+.record-notice{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:65;
+ display:flex;align-items:center;gap:12px;width:max-content;max-width:calc(100vw - 24px);
+ padding:10px 14px;background:var(--panel);border:1px solid var(--border);border-radius:10px;
+ box-shadow:0 6px 24px #0003;font-size:13px}
+.record-notice a{color:var(--mint);white-space:nowrap}
+.record-notice button{padding:3px 8px}
+.calib-drawer{max-height:calc(100dvh - 48px);overflow:auto}
+@media(max-width:1000px){
+ .views.no-human{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto auto!important;grid-template-areas:"camera" "robot"!important}
+ .legend{row-gap:6px}
+ .card-head{flex-wrap:wrap}
+}
+/* Splitters sit inside the existing grid gaps, outside the interactive canvases. */
+.views{position:relative}
+.splitter{position:absolute;z-index:2;display:grid;place-items:center;
+ touch-action:none;user-select:none;outline:none;grid-column:1/2;grid-row:1/-1;
+ top:0;bottom:0;right:0;width:var(--split-gap);transform:translateX(100%);cursor:col-resize}
+#split-end{grid-column:2/3}
+#split-rows{grid-row:1/2;inset:auto 0 0;width:auto;height:var(--split-gap);
+ transform:translateY(100%);cursor:row-resize}
+.splitter::before{content:"";width:4px;height:44px;border-radius:4px;background:var(--muted);opacity:.55}
+#split-rows::before{width:44px;height:4px}
+.splitter:is(:hover,:focus-visible,.dragging)::before{background:var(--mint);opacity:1}
+.views.resized .card-camera{width:auto}
+.views.resized .card-camera .viewport{flex:1;aspect-ratio:auto;margin:0}
+.views:has(.dragging){user-select:none}
+</style>
+</head>
+<body>
+<header><div class="identity"><img class="unitree-logo" src="/unitree-logo.svg" alt="宇树 Unitree"><div class="title-block"><div class="brand">LIVE SHOWCASE</div><h1>Dex5-S Vision Teleop</h1></div></div><div class="actions"><div id="status" class="status" role="status"><i class="dot"></i><span>等待视觉输入</span></div><button id="calib-open">手部标定</button><button id="pause">暂停画面</button><button id="record" type="button" aria-pressed="false" title="选择当前标签页录制，不含声音"><span id="record-label">录屏</span><span id="record-time" hidden></span></button><button id="fullscreen">全屏展示</button>
+<div class="preferences"><button id="language-toggle" lang="en">English</button><button id="theme-toggle">☀ 浅色</button></div></div></header>
+<main>
+<div class="control-deck"><div class="hardware" id="hardware-panel"><div><div class="hardware-title">实物控制 · <span id="hardware-status" role="status">未连接</span></div><div class="hardware-detail" id="hardware-detail">连接后点击开始控制；无手时保持当前实测姿态</div><div class="hardware-note">无手保持姿态；丢手30秒后停控。停止会释放电机；暂停画面仍继续控制。</div><div id="hardware-error" role="alert"></div></div><div class="hardware-actions"><button id="hardware-connect">连接实物</button><button id="hardware-start" disabled>开始控制</button><button id="hardware-stop" class="stop" disabled>停止控制</button><button id="hardware-disconnect" disabled>断开连接</button></div></div>
+<div class="pipeline"><span>01–02 / OBSERVE &amp; RECONSTRUCT</span><span>03 / RETARGET</span></div>
+<section class="camera-settings" aria-label="相机设备选择"><div class="camera-picker"><label for="camera-device">相机设备</label><select id="camera-device" disabled><option value="">正在读取设备列表…</option></select><button id="camera-refresh">刷新设备</button><button id="camera-apply" disabled>切换相机</button></div><p id="camera-message" role="status">请选择彩色相机。切换时会停止实物控制，画面恢复后需手动重新开始。</p><div class="brightness-controls"><label for="camera-brightness">亮度</label><input id="camera-brightness" type="range" min="0" max="100" value="50" disabled><output id="brightness-value" for="camera-brightness">—</output><span id="brightness-info" class="brightness-info"></span><button id="brightness-reset" disabled>恢复默认</button><p id="brightness-message" role="status">相机连接后可调节亮度。</p></div><div class="brightness-controls exposure-controls"><label class="exposure-auto"><input id="exposure-auto" type="checkbox" checked disabled>自动曝光</label><label for="camera-exposure">曝光时间</label><input id="camera-exposure" type="range" min="1" max="10000" value="166" disabled><input id="exposure-number" type="number" aria-label="曝光时间（毫秒）" min="0.1" max="1000" step="0.1" value="16.6" disabled><span class="brightness-info">ms</span><button id="exposure-reset" disabled>恢复曝光默认</button><p id="exposure-message" role="status">关闭自动曝光后可手动调节曝光时间。</p></div></section></div>
+<div class="views no-human" id="views">
+<section class="card card-camera"><div class="card-head"><div><div class="number">01 · CAMERA</div><h2>相机与 2D 手部骨骼</h2></div></div><div class="viewport"><canvas id="camera" aria-label="实时相机及 2D 手部骨骼"></canvas><div class="empty" id="camera-empty"><div class="icon">◎</div><span>等待相机实时图像</span><small>启动视觉输入后自动连接</small></div></div><div class="card-foot"><span>同帧图像 / 关键点叠加</span><span id="resolution">—</span></div></section>
+<section class="card card-human" id="card-human" hidden><div class="card-head"><div><div class="number">02 · HUMAN HAND</div><h2>3D 手部骨架</h2></div><span class="tag">WRIST LOCK</span></div><div class="viewport"><canvas id="skeleton" aria-label="可拖动旋转和滚轮缩放的 3D 手部骨架"></canvas><div class="empty" id="skeleton-empty"><div class="icon">◇</div><span>等待手部关键点</span></div><div class="hint">拖动旋转 · 滚轮缩放 · 双击复位</div></div><div class="card-foot"><span>手腕位置固定 · 米制原始骨架</span><span id="hand-label">—</span></div></section>
+<section class="card card-robot"><div class="card-head"><div><div class="number">03 · ROBOT HAND</div><h2>Retarget 仿真结果</h2></div><label style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);cursor:pointer"><input id="sim-lock" type="checkbox" checked>锁定手腕朝向</label></div><div class="viewport"><div id="three-sim" style="position:absolute;inset:0;width:100%;height:100%" hidden></div><iframe id="viser-frame" title="Viser 3D 机械手仿真" style="width:100%;height:100%;border:0;display:block" hidden></iframe><canvas id="simulation" aria-label="机器人手重定向仿真"></canvas><div class="empty" id="simulation-empty"><div class="icon">⌘</div><span>等待重定向结果</span></div><div class="hint" id="sim-hint" hidden>拖动旋转 · 滚轮缩放 · 双击复位</div></div><div class="card-foot"><span>机器人关节输出</span><span id="robot-label">—</span></div></section>
+<div id="split-start" class="splitter" role="separator" tabindex="0" aria-orientation="vertical" aria-label="调整左侧画面宽度" title="左右拖动调整宽度，双击恢复默认" hidden></div>
+<div id="split-end" class="splitter" role="separator" tabindex="0" aria-orientation="vertical" aria-label="调整右侧画面宽度" title="左右拖动调整宽度，双击恢复默认" hidden></div>
+<div id="split-rows" class="splitter" role="separator" tabindex="0" aria-orientation="horizontal" aria-label="调整上下画面高度" title="上下拖动调整高度，双击恢复默认" hidden></div>
+</div>
+<div class="metrics" id="metrics-panel" hidden><div class="metric"><div class="metric-label">展示帧率</div><span class="value" id="fps">—</span><span class="unit">FPS</span></div><div class="metric"><div class="metric-label">重定向与仿真渲染</div><span class="value" id="processing">—</span><span class="unit">ms</span></div><div class="metric"><div class="metric-label">最新帧到达距今</div><span class="value" id="age">—</span><span class="unit">ms</span></div><div class="metric"><div class="metric-label">同步帧编号</div><span class="value" id="frame-id">—</span></div></div>
+<div class="tools"><div class="tuning-row"><div class="ema-controls"><label for="ema-strength">人手检测 EMA 平滑强度</label><input id="ema-strength" type="range" min="0" max="99" step="1" value="50" disabled><output id="ema-value">50</output><button id="ema-reset" disabled>恢复默认</button><span id="ema-message" role="status">等待推理连接</span></div><div class="ema-controls"><label for="confidence-threshold">人手检测置信度阈值</label><input id="confidence-threshold" type="range" min="0.01" max="1" step="0.01" value="0.30" disabled><output id="confidence-value">0.30</output><button id="confidence-reset" disabled>恢复默认</button><span id="confidence-message" role="status">等待推理连接</span></div></div><label><input id="show-skeleton" type="checkbox">显示 3D 手部骨架</label><label><input id="show-metrics" type="checkbox">显示性能指标</label><label><input id="lock" type="checkbox">3D 骨架锁定手腕</label><label><input id="ids" type="checkbox">显示关节编号</label><button id="reset">复位 3D 视角</button><div class="legend"><span><i></i>拇指</span><span><i></i>食指</span><span><i></i>中指</span><span><i></i>无名指</span><span><i></i>小指</span></div></div>
+</main>
+<footer><span id="message">等待视觉输入连接。未检测到手时，机器人保留最后姿态。</span><span>VISION → MOTION</span></footer>
+<aside id="calib-drawer" class="calib-drawer" aria-label="手部标定" hidden>
+ <div class="calib-head"><div style="display:flex;align-items:center;gap:8px"><span class="calib-title">手部交互标定</span><span id="calib-badge" class="calib-badge">待开始</span></div><button id="calib-close" class="calib-close" aria-label="关闭标定面板">×</button></div>
+ <div id="calib-prompt" class="calib-prompt">换相机或换使用者时，可按 5 步提示校准手指比例与对指阈值，应用后实时生效并自动保存。</div>
+ <div class="calib-meta"><span id="calib-hand-state">等待手部检测</span><span id="calib-pinch-live"></span></div>
+ <div class="calib-bar"><i id="calib-progress"></i></div>
+ <pre id="calib-summary" class="calib-summary" hidden></pre>
+ <div id="calib-error" class="calib-error" role="alert"></div>
+ <div class="calib-actions">
+  <button id="calib-cancel" hidden>取消</button>
+  <button id="calib-skip" hidden>跳过此步</button>
+  <button id="calib-start" class="primary">开始标定</button>
+  <button id="calib-capture" class="primary" hidden>采集本步</button>
+  <button id="calib-apply" class="primary" hidden>应用并保存</button>
+ </div>
+</aside>
+<div class="record-notice" id="record-notice" hidden>
+ <span id="record-message" role="status"></span>
+ <a id="record-download" hidden>下载视频</a>
+ <button id="record-dismiss" type="button" aria-label="关闭录屏提示">×</button>
+</div>
+<script type="text/javascript">initPreferences();</script>
+<script src="/js/recording.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const palettes={
+ dark:['#ff925c','#f2d268','#81d6a5','#81b7fa','#d8a2ed'],
+ light:['#c1490b','#997000','#087644','#225db0','#9647b3']
+};
+function updateLegend(){
+ document.querySelectorAll('.legend i').forEach((dot,i)=>{dot.style.background=palettes[theme][i]});
+}
+let current=null,paused=false,lastFrame=null,lastTime=0,shownFPS=0,yaw=0,pitch=0,zoom=1,drag=null;
+const controlClient = globalThis.crypto?.randomUUID?.() || Math.random().toString(36).slice(2);
+let hardwareState=null, hardwareBusy=false;
+let cameraInput=null,cameraDevices=[],cameraBusy=false,lastCameraActive=null,cameraError='';
+let cameraBrightness=null,brightnessBusy=false,brightnessKey=null,brightnessError='',brightnessEditing=false;
+function updateBrightness(force=false){
+ const value=cameraBrightness,slider=$('camera-brightness');
+ const enabled=!!(value?.supported&&value.writable&&value.camera===cameraInput?.active&&cameraInput.enabled&&cameraInput.status==='ready'&&!brightnessBusy);
+ slider.disabled=!enabled;$('brightness-reset').disabled=!enabled;
+ if(value?.supported){slider.min=value.min;slider.max=value.max;slider.step=value.step;if(force||(!brightnessEditing&&!brightnessBusy)){slider.value=value.value;$('brightness-value').textContent=value.value;}setLabel($('brightness-info'),'范围 ',value.min,'～',value.max,' · 默认 ',value.default)}else{$('brightness-value').textContent='—';setLabel($('brightness-info'),'')}
+ setLabel($('brightness-message'),brightnessError||(!cameraInput?.enabled?'实时相机模式下可调节亮度。':cameraInput.status!=='ready'?'相机连接后可调节亮度。':!value?'正在读取亮度设置…':!value.supported?(value.message||'该相机不支持亮度调节。'):!value.writable?'当前相机亮度暂不可调整。':'拖动滑块，松开后立即生效；恢复默认使用当前相机的设备默认值。'));
+ $('brightness-message').classList.toggle('error',!!brightnessError);
+}
+async function refreshBrightness(){
+ const active=cameraInput?.active;try{const response=await fetch('/api/camera/brightness',{cache:'no-store'});if(!response.ok)throw Error('读取亮度失败');const value=await response.json();if(cameraInput?.active===active){cameraBrightness=value;brightnessError='';updateBrightness()}}catch(e){if(cameraInput?.active===active){brightnessError='亮度设置暂不可用，请刷新设备后重试。';updateBrightness()}}
+}
+async function changeBrightness(reset=false){
+ const active=cameraInput?.active,requested=Number($('camera-brightness').value);brightnessEditing=false;brightnessBusy=true;brightnessError='';updateBrightness();
+ try{const response=await fetch('/api/camera/brightness',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(reset?{camera:active,action:'reset'}:{camera:active,action:'set',value:requested})});const result=await response.json();if(!response.ok)throw Error(result.message||'调节亮度失败');if(cameraInput?.active===active)cameraBrightness=result}catch(e){brightnessError=e.message}finally{brightnessBusy=false;updateBrightness(true)}
+}
+$('camera-brightness').oninput=()=>{brightnessEditing=true;$('brightness-value').textContent=$('camera-brightness').value};$('camera-brightness').onchange=()=>changeBrightness();$('brightness-reset').onclick=()=>changeBrightness(true);$('camera-brightness').onblur=()=>{brightnessEditing=false;if(!brightnessBusy)updateBrightness()};
+let cameraExposure=null,exposureBusy=false,exposureKey=null,exposureError='',exposureEditing=false;
+function exposureMs(raw){return Number((raw*(cameraExposure?.unit_ms||.1)).toFixed(6))}
+function updateExposure(force=false){
+ const value=cameraExposure,slider=$('camera-exposure'),number=$('exposure-number'),automatic=$('exposure-auto');
+ const ready=!!(value?.supported&&value.camera===cameraInput?.active&&cameraInput.enabled&&cameraInput.status==='ready'&&!exposureBusy);
+ automatic.disabled=!(ready&&value.auto_toggle_available);slider.disabled=number.disabled=!(ready&&value.writable&&!value.auto_enabled);$('exposure-reset').disabled=!(ready&&value.resettable);
+ if(value?.supported){if(force||!exposureBusy)automatic.checked=value.auto_enabled;slider.min=value.min;slider.max=value.max;slider.step=value.step;number.min=exposureMs(value.min);number.max=exposureMs(value.max);number.step=exposureMs(value.step);if(force||(!exposureEditing&&!exposureBusy)){slider.value=value.value;number.value=exposureMs(value.value)}}else if(!exposureBusy){automatic.checked=false;number.value=''}
+ setLabel($('exposure-message'),exposureError||(!cameraInput?.enabled?'实时相机模式下可调节曝光。':cameraInput.status!=='ready'?'相机连接后可调节曝光。':!value?'正在读取曝光设置…':!value.supported?(value.message||'该相机不支持曝光控制。'):value.auto_enabled?['自动曝光已开启；关闭后可手动调节。默认曝光时间 ',exposureMs(value.default),' ms。']:['曝光时间 ',exposureMs(value.min),'～',exposureMs(value.max),' ms，默认 ',exposureMs(value.default),' ms。曝光过长可能出现运动模糊。']));
+ $('exposure-message').classList.toggle('error',!!exposureError);
+}
+async function refreshExposure(){
+ const active=cameraInput?.active;try{const response=await fetch('/api/camera/exposure',{cache:'no-store'});if(!response.ok)throw Error('读取曝光失败');const value=await response.json();if(cameraInput?.active===active){cameraExposure=value;exposureError='';updateExposure()}}catch(e){if(cameraInput?.active===active){exposureError='曝光设置暂不可用，请刷新设备后重试。';updateExposure()}}
+}
+async function changeExposure(action,extra={}){
+ const active=cameraInput?.active;exposureEditing=false;exposureBusy=true;exposureError='';updateExposure();
+ try{const response=await fetch('/api/camera/exposure',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({camera:active,action,...extra})});const result=await response.json();if(!response.ok)throw Error(result.message||'调节曝光失败');if(cameraInput?.active===active)cameraExposure=result}catch(e){exposureError=e.message}finally{exposureBusy=false;updateExposure(true)}
+}
+$('exposure-auto').onchange=()=>changeExposure('auto',{enabled:$('exposure-auto').checked});
+$('camera-exposure').oninput=()=>{exposureEditing=true;$('exposure-number').value=exposureMs(Number($('camera-exposure').value))};
+$('camera-exposure').onchange=()=>changeExposure('set',{value:Number($('camera-exposure').value)});
+$('exposure-number').oninput=()=>{exposureEditing=true};
+$('exposure-number').onchange=()=>{const raw=Number($('exposure-number').value)/(cameraExposure?.unit_ms||.1),rounded=Math.round(raw);if(!$('exposure-number').value||!Number.isFinite(raw)||Math.abs(raw-rounded)>1e-6||!$('exposure-number').checkValidity()){exposureError='请按设备范围与步长填写曝光时间。';exposureEditing=false;updateExposure(true);return}return changeExposure('set',{value:rounded})};
+$('exposure-reset').onclick=()=>changeExposure('reset');for(const id of ['camera-exposure','exposure-number'])$(id).onblur=()=>{exposureEditing=false;if(!exposureBusy)updateExposure()};
+let emaState=null,emaEditing=false,emaBusy=false,emaError='';
+function updateEMA(state){
+ if(state)emaState=state;
+ const enabled=!!emaState?.enabled;
+ $('ema-strength').disabled=!enabled||emaBusy;$('ema-reset').disabled=!enabled||emaBusy;
+ if(!emaEditing&&!emaBusy&&emaState){$('ema-strength').value=emaState.strength;$('ema-value').textContent=emaState.strength}
+ const applied=emaState?.applied_alpha!=null&&Math.abs(emaState.applied_alpha-emaState.alpha)<1e-6;
+ setLabel($('ema-message'),emaError||(!enabled?'实时或视频模式可调节。':emaBusy?'正在保存…':applied?'已生效 · 越大越平滑，延迟越高；0 关闭。':'已保存，等待推理帧应用 · 越大越平滑，延迟越高；0 关闭。'));
+}
+async function changeEMA(reset=false){
+ if(emaBusy||!emaState?.enabled)return;
+ const strength=reset?50:Number($('ema-strength').value);
+ emaBusy=true;emaError='';updateEMA();
+ try{const response=await fetch('/api/ema',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({strength})});const result=await response.json();if(!response.ok)throw Error(result.message||'调节 EMA 失败');emaState={...result,applied_alpha:emaState?.applied_alpha}}catch(e){emaError=e.message}finally{emaBusy=false;emaEditing=false;updateEMA()}
+}
+$('ema-strength').oninput=()=>{emaEditing=true;$('ema-value').textContent=$('ema-strength').value};
+$('ema-strength').onchange=()=>changeEMA();$('ema-reset').onclick=()=>changeEMA(true);
+let confidenceState=null,confidenceEditing=false,confidenceBusy=false,confidenceError='';
+function updateConfidence(state){
+ if(state)confidenceState=state;
+ const enabled=!!confidenceState?.enabled;
+ $('confidence-threshold').disabled=!enabled||confidenceBusy;$('confidence-reset').disabled=!enabled||confidenceBusy;
+ if(!confidenceEditing&&!confidenceBusy&&confidenceState){$('confidence-threshold').value=confidenceState.value;$('confidence-value').textContent=Number(confidenceState.value).toFixed(2)}
+ const applied=confidenceState?.applied_value!=null&&Math.abs(confidenceState.applied_value-confidenceState.value)<1e-6;
+ setLabel($('confidence-message'),confidenceError||(!enabled?'实时或视频模式可调节。':confidenceBusy?'正在保存…':applied?'已生效 · 越高筛选越严格；过低可能误检。':'已保存，等待推理帧应用 · 越高筛选越严格。'));
+}
+async function changeConfidence(reset=false){
+ if(confidenceBusy||!confidenceState?.enabled)return;
+ const value=reset ? .3 : Number($('confidence-threshold').value);
+ confidenceBusy=true;confidenceError='';updateConfidence();
+ try{const response=await fetch('/api/confidence',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({value})});const result=await response.json();if(!response.ok)throw Error(result.message||'调节置信度失败');confidenceState={...result,applied_value:confidenceState?.applied_value}}catch(e){confidenceError=e.message}finally{confidenceBusy=false;confidenceEditing=false;updateConfidence()}
+}
+$('confidence-threshold').oninput=()=>{confidenceEditing=true;$('confidence-value').textContent=Number($('confidence-threshold').value).toFixed(2)};
+$('confidence-threshold').onchange=()=>changeConfidence();$('confidence-reset').onclick=()=>changeConfidence(true);
+function updateCamera(state){
+ if(!state)return;cameraInput=state;
+ const available=cameraDevices.some(d=>d.selectable);
+ $('camera-device').disabled=cameraBusy||!state.enabled||!available;
+ $('camera-apply').disabled=cameraBusy||!state.enabled||!$('camera-device').value||!cameraDevices.some(d=>d.id===$('camera-device').value&&d.selectable)||state.status==='switching';
+ $('camera-refresh').disabled=cameraBusy;
+ setLabel($('camera-apply'),$('camera-device').value===state.active?'重新打开':'切换相机');
+ const message=$('camera-message');message.classList.toggle('error',state.status==='failed'||!!cameraError);
+ setLabel(message,cameraError?cameraError:!state.enabled?'当前为演示或视频模式，请启动 live 实时模式后选择相机。':state.status==='switching'?'正在切换相机输入，模型保持加载，请稍候…':state.status==='starting'?'正在打开相机并加载模型，请稍候…':state.status==='failed'?(state.message||'相机未返回画面，请刷新设备并选择其他彩色相机。'):['当前相机：',state.active,' · ',cameraDevices.find(d=>d.id===state.active)?.name||'已连接','。切换会停止实物控制，恢复后需手动重新开始。']);
+ if(state.enabled&&state.status!=='ready')$('hardware-start').disabled=true;
+ if(lastCameraActive!==null&&lastCameraActive!==state.active)refreshCameras();lastCameraActive=state.active;
+ const key=state.active+':'+state.status;if(key!==brightnessKey){brightnessKey=key;cameraBrightness=null;brightnessError='';if(state.enabled&&state.status==='ready')refreshBrightness()}updateBrightness();
+ const exposureStateKey=state.active+':'+state.status;if(exposureStateKey!==exposureKey){exposureKey=exposureStateKey;cameraExposure=null;exposureError='';exposureEditing=false;if(state.enabled&&state.status==='ready')refreshExposure()}updateExposure();
+}
+async function refreshCameras(){
+ cameraError='';brightnessKey=null;exposureKey=null;try{const response=await fetch('/api/cameras',{cache:'no-store'});if(!response.ok)throw Error('读取设备失败');const state=await response.json();cameraDevices=state.devices||[];
+  const selected=$('camera-device').value||state.current;for(const option of $('camera-device').options)liveLabels.delete(option);$('camera-device').replaceChildren();
+  if(!cameraDevices.some(d=>d.selectable)){const option=new Option('','');setLabel(option,'未发现可用彩色相机');$('camera-device').add(option)}
+  for(const device of cameraDevices){const option=new Option('',device.id);setLabel(option,device.id+' · '+device.name+' · ',device.kind);option.disabled=!device.selectable;$('camera-device').add(option)}
+  $('camera-device').value=cameraDevices.find(d=>d.id===selected&&d.selectable)?.id||cameraDevices.find(d=>d.selectable)?.id||'';updateCamera(state);
+ }catch(e){cameraError='设备列表暂不可用，请点击刷新重试。';setLabel($('camera-message'),cameraError);$('camera-message').classList.add('error')}
+}
+$('camera-refresh').onclick=refreshCameras;$('camera-device').onchange=()=>updateCamera(cameraInput);
+$('camera-apply').onclick=async()=>{cameraError='';cameraBusy=true;updateCamera(cameraInput);try{const response=await fetch('/api/camera',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({camera:$('camera-device').value})});const state=await response.json();if(!response.ok)throw Error(state.message||'切换失败');updateCamera(state)}catch(e){cameraError=e.message;setLabel($('camera-message'),e.message);$('camera-message').classList.add('error')}finally{cameraBusy=false;updateCamera(cameraInput)}};
+refreshCameras();
+function updateHardware(state){
+ hardwareState=state||{enabled:false,status:'disabled',message:'实物控制不可用'};
+ const labels={disabled:'不可用',disconnected:'未连接',connecting:'连接中',connected:'已连接',controlling:'控制中',fault:'连接异常'};
+ setLabel($('hardware-status'),labels[hardwareState.status]||'未连接');
+ setLabel($('hardware-detail'),hardwareState.message,
+   hardwareState.hand_loss_remaining_s==null?'':[' · 丢手剩余 ',hardwareState.hand_loss_remaining_s,' 秒'],
+   hardwareState.state_age_ms==null?'':[' · 设备反馈 ',hardwareState.state_age_ms,' ms']);
+ $('hardware-panel').classList.toggle('controlling',hardwareState.status==='controlling');
+ const status=hardwareState.status;
+ $('hardware-connect').disabled=hardwareBusy||!hardwareState.enabled||['connecting','connected','controlling'].includes(status);
+ $('hardware-start').disabled=hardwareBusy||status!=='connected'||!hardwareState.start_ready||(cameraInput?.enabled&&cameraInput.status!=='ready');
+ $('hardware-stop').disabled=status!=='controlling';
+ $('hardware-disconnect').disabled=hardwareBusy||!['connecting','connected','controlling'].includes(status);
+}
+async function hardwareAction(action){
+ if(action!=='heartbeat'){setLabel($('hardware-error'),'');hardwareBusy=true;updateHardware(hardwareState)}
+ try{
+  const response=await fetch('/api/hardware',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,client:controlClient})});
+  const result=await response.json();if(!response.ok)throw Error(result.message||'控制请求失败');
+  updateHardware(result);
+ }catch(e){if(action!=='heartbeat')setLabel($('hardware-error'),e.message);}
+ finally{if(action!=='heartbeat'){hardwareBusy=false;updateHardware(hardwareState)}}
+}
+for(const action of ['connect','start','stop','disconnect'])$('hardware-'+action).onclick=()=>hardwareAction(action);
+async function heartbeat(){if(hardwareState?.status==='controlling'&&hardwareState.owner===controlClient)await hardwareAction('heartbeat');setTimeout(heartbeat,400)}heartbeat();
+window.addEventListener('pagehide',()=>{if(hardwareState?.status==='controlling'&&hardwareState.owner===controlClient)fetch('/api/hardware',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'stop',client:controlClient}),keepalive:true}).catch(()=>{})});
+const canvases=['camera','skeleton','simulation'].map($);
+function resize(c){const r=c.getBoundingClientRect(),d=devicePixelRatio||1;c.width=Math.round(r.width*d);c.height=Math.round(r.height*d);return[c.getContext('2d'),c.width,c.height,d]}
+function drawImage(c,img){const[ctx,w,h]=resize(c);ctx.clearRect(0,0,w,h);if(!img)return;const s=Math.min(w/img.width,h/img.height);ctx.drawImage(img,(w-img.width*s)/2,(h-img.height*s)/2,img.width*s,img.height*s)}
+function norm(v){const n=Math.hypot(...v);return n>1e-8?v.map(x=>x/n):null}function dot(a,b){return a.reduce((s,x,i)=>s+x*b[i],0)}function cross(a,b){return[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]]}
+function drawSkeleton(){const[ctx,w,h,d]=resize($('skeleton'));ctx.clearRect(0,0,w,h);const hand=current?.hands?.find(h=>h.side===current.selected_hand);$('skeleton-empty').hidden=!!hand;if(!hand)return;
+ let points=hand.points.map(p=>p.map((x,i)=>x-hand.points[0][i]));if($('lock').checked){const y=norm(points[9]),r=points[5].map((x,i)=>x-points[17][i]);if(y){const x=norm(r.map((v,i)=>v-dot(r,y)*y[i]));if(x){const z=cross(x,y);points=points.map(p=>[dot(p,x),-dot(p,y),dot(p,z)])}}}
+ const scale=Math.min(w,h)*3.1*zoom,cx=w/2,cy=h*.77;
+ function project(p){let x=p[0]*Math.cos(yaw)+p[2]*Math.sin(yaw),z=-p[0]*Math.sin(yaw)+p[2]*Math.cos(yaw);let y=p[1]*Math.cos(pitch)-z*Math.sin(pitch);return[cx+x*scale,cy+y*scale]}
+ ctx.strokeStyle=theme==='light'?'#c0d1dd':'#2a3b49';ctx.lineWidth=d;for(let i=-4;i<=4;i++){const a=project([i*.025,0,-.1]),b=project([i*.025,0,.1]),c=project([-.1,0,i*.025]),e=project([.1,0,i*.025]);ctx.beginPath();ctx.moveTo(...a);ctx.lineTo(...b);ctx.moveTo(...c);ctx.lineTo(...e);ctx.stroke()}
+ const palette=palettes[theme];const xy=points.map(project);for(let f=0;f<5;f++){const chain=[0,...Array.from({length:4},(_,i)=>1+f*4+i)];ctx.strokeStyle=palette[f];ctx.lineWidth=3*d;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(...xy[0]);for(const i of chain.slice(1))ctx.lineTo(...xy[i]);ctx.stroke();ctx.fillStyle=palette[f];for(const i of chain.slice(1)){ctx.beginPath();ctx.arc(...xy[i],4*d,0,Math.PI*2);ctx.fill()}}
+ ctx.fillStyle=theme==='light'?'#172d3b':'#edf8f5';ctx.beginPath();ctx.arc(...xy[0],5*d,0,Math.PI*2);ctx.fill();ctx.font=`${11*d}px system-ui`;ctx.fillText('WRIST',xy[0][0]+10*d,xy[0][1]+4*d);if($('ids').checked){ctx.fillStyle=theme==='light'?'#172d3b':'#d5e0e9';xy.forEach((p,i)=>ctx.fillText(String(i),p[0]+6*d,p[1]-6*d))}}
+function reset(){yaw=pitch=0;zoom=1;drawSkeleton()}
+$('reset').onclick=reset;$('skeleton').ondblclick=reset;$('lock').onchange=drawSkeleton;$('ids').onchange=drawSkeleton;
+$('skeleton').onpointerdown=e=>{drag=[e.clientX,e.clientY];e.target.setPointerCapture(e.pointerId)};$('skeleton').onpointermove=e=>{if(!drag)return;yaw+=(e.clientX-drag[0])*.009;pitch+=(e.clientY-drag[1])*.009;drag=[e.clientX,e.clientY];drawSkeleton()};$('skeleton').onpointerup=()=>drag=null;$('skeleton').onpointercancel=()=>drag=null;$('skeleton').addEventListener('wheel',e=>{e.preventDefault();zoom=Math.min(3,Math.max(.4,zoom*Math.exp(-e.deltaY*.001)));drawSkeleton()},{passive:false});
+$('pause').onclick=()=>{paused=!paused;setLabel($('pause'),paused?'继续画面':'暂停画面');$('pause').setAttribute('aria-pressed',paused);if(!paused)lastFrame=null};$('fullscreen').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch(e){setLabel($('message'),'浏览器未允许全屏，可使用 F11。')}};
+function loadImage(data){if(!data)return Promise.resolve(null);return new Promise((resolve,reject)=>{const i=new Image();i.onload=()=>resolve(i);i.onerror=reject;i.src='data:image/jpeg;base64,'+data})}
+updateLegend();
+window.addEventListener('themechange',()=>{updateLegend();redraw()});
+function redraw(){if(current){drawImage($('camera'),current.cameraImage);drawImage($('simulation'),current.simImage)}drawSkeleton()};
+let calibState=null,calibBusy=false;
+function updateCalibration(state){
+ if(!state)return;
+ calibState=state;
+ const st=state.status||'idle', step=state.step;
+ const badges={idle:'待开始',ready:step?step.title:'准备中',capturing:step?step.title:'采集中',review:'待应用',applied:'已生效'};
+ setLabel($('calib-badge'),badges[st]||st);
+ setLabel($('calib-prompt'),state.message||'');
+ const handLabel=state.hand==='left'?'左手':'右手';
+ setLabel($('calib-hand-state'),state.hand_visible?'已检测到'+handLabel:'未检测到'+handLabel+'（请将手伸入画面）');
+ setLabel($('calib-pinch-live'),state.live_pinch_cm!=null?['实时指尖距: ',state.live_pinch_cm.toFixed(2),' cm']:(st==='capturing'?[state.collected,'/',state.target,' 帧']:''));
+ const pct=state.target>0?Math.min(100,Math.round(100*state.collected/state.target)):(st==='review'||st==='applied'?100:0);
+ $('calib-progress').style.width=pct+'%';
+ const sum=$('calib-summary');
+ if((st==='review'||st==='applied')&&state.result){
+  const r=state.result, lines=[`pinch_scaling: ${r.pinch_scaling}`];
+  for(const f of ['index','middle','ring','pinky']){
+   if(r.pinch_thresholds&&r.pinch_thresholds[f]){
+    const m=r.measured_cm?.[f];
+    lines.push('\n',f.padEnd(6),' 实测=',`${m!=null?m.toFixed(2):'—'}cm -> d1=${r.pinch_thresholds[f].d1}, d2=${r.pinch_thresholds[f].d2}`);
+   }
+  }
+  setLabel(sum,...lines);sum.hidden=false;
+ }else{sum.hidden=true;}
+ $('calib-start').hidden=!(st==='idle'||st==='applied');
+ setLabel($('calib-start'),st==='applied'?'重新标定':'开始标定');
+ $('calib-start').disabled=calibBusy;
+ $('calib-capture').hidden=st!=='ready';
+ $('calib-capture').disabled=calibBusy||!state.hand_visible;
+ $('calib-skip').hidden=!(st==='ready'||st==='capturing')||state.step_index===0;
+ $('calib-skip').disabled=calibBusy;
+ $('calib-apply').hidden=st!=='review';
+ $('calib-apply').disabled=calibBusy;
+ $('calib-cancel').hidden=st==='idle'||st==='applied';
+ $('calib-cancel').disabled=calibBusy;
+}
+async function calibAction(action){
+ setLabel($('calib-error'),'');calibBusy=true;if(calibState)updateCalibration(calibState);
+ try{
+  const response=await fetch('/api/calibration',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action})});
+  const result=await response.json();if(!response.ok)throw Error(result.message||'标定请求失败');
+  updateCalibration(result);
+ }catch(e){setLabel($('calib-error'),e.message);}
+ finally{calibBusy=false;if(calibState)updateCalibration(calibState);}
+}
+$('calib-open').onclick=()=>{$('calib-drawer').hidden=!$('calib-drawer').hidden};
+$('calib-close').onclick=()=>{$('calib-drawer').hidden=true};
+for(const action of ['start','capture','skip','apply','cancel'])$('calib-'+action).onclick=()=>calibAction(action);
+const views=$('views'), skeletonToggle=$('show-skeleton');
+function updateViews(){
+ views.classList.toggle('no-human',!skeletonToggle.checked);
+ $('card-human').hidden=!skeletonToggle.checked;
+ redraw();
+}
+skeletonToggle.onchange=updateViews;
+new ResizeObserver(redraw).observe(views);
+updateViews();
+$('show-metrics').onchange=()=>{$('metrics-panel').hidden=!$('show-metrics').checked;redraw()};
+$('sim-lock').onchange=async()=>{try{const r=await fetch('/api/sim/wrist_lock',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({locked:$('sim-lock').checked})});if(r.ok){const d=await r.json();$('sim-lock').checked=!!d.locked}}catch(e){}};
+let viserUrl='';
+async function poll(){try{const response=await fetch('/api/state',{cache:'no-store'});if(!response.ok)throw Error('HTTP '+response.status);const state=await response.json();updateHardware(state.hardware);updateCamera(state.input);updateEMA(state.ema);updateConfidence(state.confidence);updateCalibration(state.calibration);if(typeof state.sim_wrist_lock==='boolean')$('sim-lock').checked=state.sim_wrist_lock;if(state.three_sim){$('three-sim').hidden=false;$('sim-hint').hidden=false;$('simulation').hidden=true;$('simulation-empty').hidden=true;if(window.__threeSimUpdate)window.__threeSimUpdate(state.three_sim)}else if(state.viser_port){const targetUrl=`http://${location.hostname}:${state.viser_port}`;if(viserUrl!==targetUrl){viserUrl=targetUrl;$('viser-frame').src=targetUrl}$('viser-frame').hidden=false;$('simulation').hidden=true;$('simulation-empty').hidden=true}if(!paused){const messages={waiting:'等待视觉输入',live:'实时连接',no_hand:'未检测到所选手',stale:'输入已中断',error:'处理出错'};const badge=$('status');badge.className='status'+(state.status==='live'?' live':'');setLabel(badge.querySelector('span'),messages[state.status]||state.status);$('age').textContent=state.age_ms??'—';if(state.status==='stale')$('fps').textContent='0.0';setLabel($('message'),state.error ? '处理失败，请检查展示服务终端。' : (state.status==='waiting'?'等待视觉输入连接。':state.status==='stale'?'输入已中断，当前显示最后一帧。':state.status==='no_hand'?'未检测到所选手，机器人保留最后姿态。':'同一帧相机叠加图、3D 关键点与仿真结果同步展示。'));
+ if(state.frame_id!==lastFrame){const [cameraImage,simImage]=await Promise.all([loadImage(state.camera),loadImage(state.simulation)]);current={...state,cameraImage,simImage};const now=performance.now();if(lastTime){const fps=1000/(now-lastTime);shownFPS=shownFPS ? .8*shownFPS+.2*fps : fps;$('fps').textContent=shownFPS.toFixed(1)}lastTime=now;lastFrame=state.frame_id;$('processing').textContent=state.processing_ms??'—';$('frame-id').textContent=state.frame_id??'—';setLabel($('hand-label'),state.selected_hand==='left'?'左手':'右手');$('robot-label').textContent=state.qpos?state.qpos.length+' DOF':'—';$('resolution').textContent=cameraImage?cameraImage.width+' × '+cameraImage.height:'—';$('camera-empty').hidden=!!cameraImage;if(!state.viser_port&&!state.three_sim)$('simulation-empty').hidden=!!simImage;redraw()}}}catch(e){$('status').className='status';setLabel($('status').querySelector('span'),'展示服务断开');setLabel($('message'),'无法连接本地展示服务：',e.message)}finally{setTimeout(poll,8)}}poll();
+</script>
+<script src="/js/splitters.js"></script>
+<script type="module">
+import * as THREE from 'three';
+import { STLLoader } from '/js/STLLoader.js';
+import { OrbitControls } from '/js/OrbitControls.js';
+import { RoomEnvironment } from '/js/RoomEnvironment.js';
+
+const container = document.getElementById('three-sim');
+let renderer, scene, camera, controls, handRoot;
+let linkGroups = [];
+let pendingState = null;
+let activeScene = null;
+let loading = false;
+let retryAfter = 0;
+let siliconeMat, metalMat;
+
+function initThreeSim() {
+  renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.15;
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  container.innerHTML = '';
+  container.appendChild(renderer.domElement);
+
+  scene = new THREE.Scene();
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+  pmrem.dispose();
+
+  camera = new THREE.PerspectiveCamera(40, 1, 0.01, 10);
+  camera.up.set(0, 0, 1);
+  const resetCam = () => {
+    camera.position.set(0.36, 0.0, 0.16);
+    controls.target.set(0.0, 0.0, 0.075);
+    controls.update();
+  };
+
+  controls = new OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = true;
+  controls.dampingFactor = 0.08;
+  controls.minDistance = 0.12;
+  controls.maxDistance = 1.2;
+  resetCam();
+  renderer.domElement.addEventListener('dblclick', resetCam);
+
+  // Studio 3-point lighting tailored for matte black rubber + medium-gloss silver-gray metal
+  const key = new THREE.DirectionalLight(0xffffff, 1.5);
+  key.position.set(0.6, 0.4, 0.8);
+  scene.add(key);
+  const fill = new THREE.DirectionalLight(0xcfe0ff, 0.65);
+  fill.position.set(-0.5, -0.6, 0.4);
+  scene.add(fill);
+  const rim = new THREE.DirectionalLight(0x9be8d8, 0.45);
+  rim.position.set(-0.6, 0.5, -0.3);
+  scene.add(rim);
+  scene.add(new THREE.HemisphereLight(0xdbe8f4, 0x16202b, 0.45));
+
+  const grid = new THREE.GridHelper(0.5, 10, 0x3b4d5e, 0x24303c);
+  grid.rotation.x = Math.PI / 2;
+  grid.position.set(0, 0, -0.02);
+  scene.add(grid);
+
+  // Matte black rubber for silicone parts, medium-gloss silver-gray metal for structural links
+  siliconeMat = new THREE.MeshStandardMaterial({
+    color: 0x17191c,
+    roughness: 0.86,
+    metalness: 0.05,
+  });
+  metalMat = new THREE.MeshStandardMaterial({
+    color: 0xbcc3cd,
+    roughness: 0.34,
+    metalness: 0.78,
+  });
+
+  handRoot = new THREE.Group();
+  scene.add(handRoot);
+
+  const resize = () => {
+    const w = container.clientWidth || 1, h = container.clientHeight || 1;
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+    renderer.setSize(w, h, false);
+  };
+  new ResizeObserver(resize).observe(container);
+  resize();
+
+
+  (function animate() {
+    requestAnimationFrame(animate);
+    controls.update();
+    renderer.render(scene, camera);
+  })();
+}
+
+// Never apply a new hand's transforms to meshes left over from the previous server.
+async function loadScene(sceneId) {
+  loading = true;
+  const next = new THREE.Group();
+  try {
+    const response = await fetch('/api/sim/scene', { cache: 'no-store' });
+    if (!response.ok) throw new Error('Scene HTTP ' + response.status);
+    const spec = await response.json();
+    if (spec.scene_id !== sceneId) return;
+
+    const loader = new STLLoader();
+    const groups = spec.meshes.map(() => new THREE.Group());
+    next.add(...groups);
+    const results = await Promise.allSettled(spec.meshes.map(async (item, i) => {
+      const geo = await loader.loadAsync(item.url);
+      geo.computeVertexNormals();
+      const mesh = new THREE.Mesh(geo, item.is_silicone ? siliconeMat : metalMat);
+      mesh.position.set(...item.origin_pos);
+      mesh.quaternion.set(...item.origin_quat);
+      mesh.scale.set(...item.scale);
+      groups[i].add(mesh);
+    }));
+    const failed = results.find(result => result.status === 'rejected');
+    if (failed) throw failed.reason;
+    if (pendingState.scene_id !== sceneId) return;
+
+    scene.remove(handRoot);
+    handRoot.traverse(obj => obj.geometry?.dispose());
+    handRoot = next;
+    scene.add(handRoot);
+    linkGroups = groups;
+    activeScene = sceneId;
+    applyState(pendingState);
+  } catch (error) {
+    console.warn('Failed to load robot hand', error);
+    retryAfter = performance.now() + 2000;
+  } finally {
+    if (next !== handRoot) next.traverse(obj => obj.geometry?.dispose());
+    loading = false;
+  }
+}
+
+function applyState(sim) {
+  if (Array.isArray(sim.hand_quat) && sim.hand_quat.length === 4) {
+    handRoot.quaternion.set(...sim.hand_quat);
+  }
+  if (Array.isArray(sim.poses)) {
+    const n = Math.min(sim.poses.length, linkGroups.length);
+    for (let i = 0; i < n; i++) {
+      const p = sim.poses[i], g = linkGroups[i];
+      if (g && p && p.length === 7) {
+        g.position.set(p[0], p[1], p[2]);
+        g.quaternion.set(p[3], p[4], p[5], p[6]);
+      }
+    }
+  }
+}
+
+window.__threeSimUpdate = (sim) => {
+  pendingState = sim;
+  if (!renderer) initThreeSim();
+  handRoot.visible = activeScene === sim.scene_id;
+  if (handRoot.visible) applyState(sim);
+  else if (!loading && performance.now() >= retryAfter) loadScene(sim.scene_id);
+};
+</script>
+</body></html>

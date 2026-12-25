@@ -1,0 +1,129 @@
+# Unitree Dex5S (URDF) Hand Configuration for Retargeting
+# 5 fingers, 22 DOF per hand. Left joint frames follow unitree_ros 743b282.
+#
+# Recalibrate for the selected vision backend and operator before deployment.
+
+optimizer:
+  type: "AdaptiveOptimizerAnalytical"
+
+robot:
+  type: "unitree_dex5s"
+
+retarget:
+  huber_delta: 2.0
+  huber_delta_dir: 0.75
+  norm_delta: 0.06
+  w_contact: 6.0  #1.0             # Thumb-tip -> active fingertip contact weight
+  w_tip_anchor: 0.1       # Weak wrist -> tip anchor weight
+  w_tip_pair: 0.15            # Non-thumb pair weight for multi-finger pinch
+  w_dir: 1.0  #2.0
+  project_tip_dir: false
+  w_full_hand: 1.0
+
+  pinch_scaling: 1.0993
+  inter_tip_scaling: 1.0    # Scale for fingertip-relative target vectors
+  alpha: 5.0
+  segment_scaling:
+    thumb:
+    - 0.959
+    - 1.258
+    - 0.998
+    - 0.751
+    index:
+    - 0.988
+    - 1.349
+    - 1.219
+    - 1.056
+    middle:
+    - 1.036
+    - 1.4
+    - 1.161
+    - 1.032
+    ring:
+    - 1.047
+    - 1.547
+    - 1.09
+    - 1.053
+    pinky:
+    - 0.995
+    - 2.103
+    - 1.429
+    - 1.329
+  pinch_thresholds:
+    index:
+      d1: 1.0
+      d2: 2.2
+    middle:
+      d1: 1.09
+      d2: 2.29
+    ring:
+      d1: 1.14
+      d2: 2.34
+    pinky:
+      d1: 1.07
+      d2: 2.27
+  mediapipe_rotation:
+    right:
+      x: -5.3
+      y: -3.3
+      z: -14.1
+    left:
+      x: 5.3
+      y: -3.3
+      z: 14.1
+
+  # Thumb tip -> finger segment (proximal/middle/distal) contact.
+  # human_contact / robot_contact: skeleton distance (cm) from the thumb tip to
+  # the segment axis when the skin touches, [proximal, middle, distal].
+  # robot_contact comes from the Dex5S collision meshes; human_contact is a
+  # Placeholder until contact calibration.
+  link_contact:
+    enabled: false
+    weight: 3.0             # Same scale as w_contact
+    d1: 0.3                 # Gap above human_contact (cm) for full activation
+    d2: 1.0                 # Gap above human_contact (cm) for zero activation
+    alpha: 0.5              # Max activation (defaults to retarget.alpha)
+    tau: 0.4                # Softmin temperature (cm) across a finger's segments
+    human_contact:
+      index:
+      - 1.24
+      - 1.36
+      - 0.91
+      middle:
+      - 0.89
+      - 0.92
+      - 0.78
+      ring:
+      - 0.72
+      - 0.59
+      - 0.66
+      pinky:
+      - 0.84
+      - 0.56
+      - 0.8
+    robot_contact:
+      index:
+      - 1.07
+      - 1.09
+      - 1.0
+      middle:
+      - 1.07
+      - 1.09
+      - 1.0
+      ring:
+      - 1.07
+      - 1.09
+      - 1.0
+      pinky:
+      - 1.07
+      - 1.09
+      - 1.0
+
+  lp_alpha: 0.4
+
+render:
+  camera:
+    azimuth: 180
+    elevation: -20
+    distance: 0.5
+    lookat: [0, 0, 0.05]

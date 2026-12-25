@@ -1,0 +1,40 @@
+# ---------- External / non-redistributable dependencies ----------
+# Local model assets
+models/
+# External repositories (except the tracked submodule)
+third_party/*
+!third_party/unitree_sdk2_python
+
+# ---------- Local runtime & build outputs ----------
+envs/
+environment/
+releases/
+runtime/
+.tools/
+*.tar
+*.tar.gz
+*.sha256
+*.log
+*.lock
+
+# ---------- Python / test caches ----------
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+build/
+dist/
+*.bak-*
+.venv/
+venv/
+
+# ---------- Node / editors / local agent & cloud dirs ----------
+node_modules/
+.vscode/
+.idea/
+.DS_Store
+.aws/
+.agents/
+.codex/
